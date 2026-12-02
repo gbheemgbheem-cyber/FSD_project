@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CrumbCraft — Artisanal Bakery & Festival Demand Planning</title>
+
+  <!-- Google Fonts: Playfair Display (Serif) & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <div class="app-container">
+
+    <!-- Top Demo Showcase Notification Bar -->
+    <aside class="demo-banner" aria-label="Hackathon Showcase Bar">
+      <div class="demo-banner-content">
+        <span class="demo-pill">🏆 Hackathon Showcase</span>
+        <div class="demo-title">
+          <span>Demo Target: <strong>2.5kg Black Forest on Dec 24</strong> (displays <strong>₹1,650</strong>; Dec 24 capacity jumps <strong>22/25 → 24/25</strong>; cream forecast <strong>+750g</strong>).</span>
+        </div>
+      </div>
+      <div class="demo-actions">
+        <button id="btnDemoScenario" class="btn-demo-trigger" title="Automatically configure 2.5kg Black Forest for Dec 24 and observe demand surge">
+          <span>🚀 Run 1-Click Demo Walkthrough</span>
+        </button>
+        <button id="btnDemoReset" class="btn-demo-reset" title="Reset all capacity and orders to initial 22/25 state">
+          <span>🔄 Reset Demo State</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Site Header & Dual-Portal Navigation -->
+    <header class="site-header">
+      <div class="brand-wrapper">
+        <div class="brand-logo-icon" aria-hidden="true">🎂</div>
+        <div class="brand-title-group">
+          <h1>CrumbCraft</h1>
+          <span id="engineStatusPill">⚡ Connected to Node.js REST Engine</span>
+        </div>
+      </div>
+
+      <!-- Main Navigation Tabs -->
+      <nav class="tab-navigation" role="tablist">
+        <button class="nav-tab-btn active" data-view="customerPortalView" role="tab" aria-selected="true">
+          <span>🍰 Customer Pre-Order Studio</span>
+        </button>
+        <button class="nav-tab-btn" data-view="bakerDashboardView" role="tab" aria-selected="false">
+          <span>📊 Baker's Demand & Capacity Ops</span>
+          <span class="badge-counter" id="navOrderBadge">Dec 24 (22/25)</span>
+        </button>
+      </nav>
+    </header>
+
+    <!-- ====================================================================
+         VIEW 1: CUSTOMER PRE-ORDER STUDIO
+         ==================================================================== -->
+    <main id="customerPortalView" class="portal-view active">
+
+      <!-- Hero Banner -->
+      <section class="festival-hero">
+        <div class="hero-text">
+          <h2>Artisanal Holiday Pre-Orders</h2>
+          <p>Handcraft your custom celebration cake with live price calculation. Book your festival slots early to guarantee zero holiday stock-outs!</p>
+        </div>
+        <div class="hero-perks">
+          <div class="perk-tag"><span>⭐</span> 100% Callebaut & Pure Dairy</div>
+          <div class="perk-tag"><span>🎁</span> Early-Bird 15% Festival Off</div>
+          <div class="perk-tag"><span>🔒</span> Guaranteed Slot Reservation</div>
+        </div>
+      </section>
+
+      <!-- Customizer Studio Grid: Controls (Left) vs Visualizer & Price (Right) -->
+      <div class="studio-grid">
+
+        <!-- Left: Cake Customizer Configuration Form -->
+        <section class="customizer-card">
+          <div class="section-headline">
+            <span class="step-number">1</span>
+            <div>
+              <h3>Configure Your Artisanal Cake</h3>
+              <p>Personalize weight, flavor, shape, frosting, and handcrafted touches.</p>
+            </div>
+          </div>
+
+          <!-- 1. Weight Selection -->
+          <div class="form-group-block">
+            <label class="field-label">1. Cake Weight & Tier Profile</label>
+            <div class="field-helper">Multi-tier celebration bakes (≥ 2.0kg) feature reinforced internal cake dowels and artisanal tiered staging.</div>
+            <div class="weight-selector-grid">
+              <div class="weight-chip" data-weight="0.5">
+                <span class="weight-val">0.5 kg</span>
+                <span class="weight-serves">3-4 serves</span>
+                <span class="weight-tier-badge">1 Tier</span>
+              </div>
+              <div class="weight-chip" data-weight="1.0">
+                <span class="weight-val">1.0 kg</span>
+                <span class="weight-serves">6-8 serves</span>
+                <span class="weight-tier-badge">1 Tier</span>
+              </div>
+              <div class="weight-chip" data-weight="1.5">
+                <span class="weight-val">1.5 kg</span>
+                <span class="weight-serves">10-12 serves</span>
+                <span class="weight-tier-badge">1 Tier</span>
+              </div>
+              <div class="weight-chip" data-weight="2.0">
+                <span class="weight-val">2.0 kg</span>
+                <span class="weight-serves">14-18 serves</span>
+                <span class="weight-tier-badge">2 Tiers</span>
+              </div>
+              <div class="weight-chip active" data-weight="2.5">
+                <span class="weight-val">2.5 kg</span>
+                <span class="weight-serves">18-22 serves</span>
+                <span class="weight-tier-badge">2 Tiers</span>
+              </div>
+              <div class="weight-chip" data-weight="3.0">
+                <span class="weight-val">3.0 kg</span>
+                <span class="weight-serves">24-28 serves</span>
+                <span class="weight-tier-badge">3 Tiers</span>
+              </div>
+              <div class="weight-chip" data-weight="5.0">
+                <span class="weight-val">5.0 kg</span>
+                <span class="weight-serves">40+ grand</span>
+                <span class="weight-tier-badge">3 Tiers</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Flavor Selection (10 Artisanal Flavors with multipliers) -->
+          <div class="form-group-block">
+            <label class="field-label">2. Signature Flavor Selection</label>
+            <div class="field-helper">Handcrafted with scratch-baked sponge, pure vanilla beans, and single-origin chocolates.</div>
+            <div class="flavors-grid" id="flavorsGrid">
+
+              <!-- Flavor 1: Black Forest (Demo Highlight) -->
+              <div class="flavor-card active" data-flavor-id="black-forest">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Black Forest Signature</span>
+                  <span class="flavor-multiplier-badge">1.1x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Kirsch-infused chocolate sponge, Amarena cherry compote, Callebaut dark curls & Chantilly cream.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹660 / kg</span>
+                  <span class="festival-badge">Customer Favorite</span>
+                </div>
+              </div>
+
+              <!-- Flavor 2: Belgian Dark Chocolate Truffle -->
+              <div class="flavor-card" data-flavor-id="belgian-truffle">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Belgian Dark Truffle</span>
+                  <span class="flavor-multiplier-badge">1.25x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Intense 70% Callebaut ganache layered with moist cocoa sponge, dusted with Valrhona cocoa.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹812 / kg</span>
+                  <span class="flavor-multiplier-badge">Rich & Decadent</span>
+                </div>
+              </div>
+
+              <!-- Flavor 3: Classic Red Velvet -->
+              <div class="flavor-card" data-flavor-id="red-velvet">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Classic Red Velvet</span>
+                  <span class="flavor-multiplier-badge">1.2x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Ruby cocoa sponge with Madagascar bourbon vanilla & silken Philadelphia cream cheese frosting.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹720 / kg</span>
+                  <span class="flavor-multiplier-badge">Romantic Hit</span>
+                </div>
+              </div>
+
+              <!-- Flavor 4: Alphonso Mango & Passionfruit -->
+              <div class="flavor-card" data-flavor-id="alphonso-mango">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Alphonso Mango & Passion</span>
+                  <span class="flavor-multiplier-badge">1.15x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Ratnagiri Alphonso pulp, passionfruit curd, light chiffon sponge & whipped mascarpone.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹667 / kg</span>
+                  <span class="flavor-multiplier-badge">Fruity & Light</span>
+                </div>
+              </div>
+
+              <!-- Flavor 5: Royal Pistachio & Rose (Diwali Special) -->
+              <div class="flavor-card" data-flavor-id="pistachio-rose">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Royal Pistachio & Rose</span>
+                  <span class="flavor-multiplier-badge">1.35x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Ground Iranian pistachios, Damascus rosewater, cardamom mousse & gold leaf shimmer.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹945 / kg</span>
+                  <span class="festival-badge">Diwali Special</span>
+                </div>
+              </div>
+
+              <!-- Flavor 6: Traditional Spiced Plum & Rum (Christmas Special) -->
+              <div class="flavor-card" data-flavor-id="spiced-plum">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Spiced Plum & Aged Rum</span>
+                  <span class="flavor-multiplier-badge">1.3x Multiplier</span>
+                </div>
+                <p class="flavor-desc">6-month barrel-soaked dry fruits, candied ginger, warm cloves & vanilla royal icing.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹884 / kg</span>
+                  <span class="festival-badge">Christmas Special</span>
+                </div>
+              </div>
+
+              <!-- Flavor 7: Blueberry Cheesecake Swirl -->
+              <div class="flavor-card" data-flavor-id="blueberry-cheesecake">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Blueberry Cheesecake Swirl</span>
+                  <span class="flavor-multiplier-badge">1.35x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Slow-baked Philadelphia cream cheese swirl, Canadian wild blueberry compote & graham base.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹972 / kg</span>
+                  <span class="flavor-multiplier-badge">Artisanal Gourmet</span>
+                </div>
+              </div>
+
+              <!-- Flavor 8: Salted Butterscotch Caramel -->
+              <div class="flavor-card" data-flavor-id="salted-caramel">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Salted Butterscotch Caramel</span>
+                  <span class="flavor-multiplier-badge">1.1x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Scratch-cooked fleur de sel caramel, roasted hazelnut feuilletine crunch & toffee sponge.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹638 / kg</span>
+                  <span class="flavor-multiplier-badge">Sweet & Salty</span>
+                </div>
+              </div>
+
+              <!-- Flavor 9: Bourbon Vanilla Bean -->
+              <div class="flavor-card" data-flavor-id="bourbon-vanilla">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Bourbon Vanilla Bean Velvet</span>
+                  <span class="flavor-multiplier-badge">1.0x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Pure Tahitian cold-extracted vanilla caviar, tender almond chiffon & white chocolate mousse.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹550 / kg</span>
+                  <span class="flavor-multiplier-badge">Pure Classic</span>
+                </div>
+              </div>
+
+              <!-- Flavor 10: Hazelnut Gianduja Crunch -->
+              <div class="flavor-card" data-flavor-id="hazelnut-praline">
+                <div class="flavor-card-header">
+                  <span class="flavor-title">Piedmont Hazelnut Gianduja</span>
+                  <span class="flavor-multiplier-badge">1.4x Multiplier</span>
+                </div>
+                <p class="flavor-desc">Slow-roasted Italian hazelnuts stone-ground into silky gianduja with crisp wafer praline.</p>
+                <div class="flavor-footer">
+                  <span class="flavor-rate">₹1,050 / kg</span>
+                  <span class="flavor-multiplier-badge">Ultra Gourmet</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- 3. Shape Selection -->
+          <div class="form-group-block">
+            <label class="field-label">3. Artisanal Cake Silhouette & Shape</label>
+            <div class="pill-options-grid">
+              <div class="pill-option active" data-shape="round">
+                <span class="pill-name">Artisanal Round</span>
+                <span class="pill-surcharge">Included</span>
+              </div>
+              <div class="pill-option" data-shape="heart">
+                <span class="pill-name">Romantic Heart</span>
+                <span class="pill-surcharge">+₹100</span>
+              </div>
+              <div class="pill-option" data-shape="square">
+                <span class="pill-name">Modern Square</span>
+                <span class="pill-surcharge">+₹80</span>
+              </div>
+              <div class="pill-option" data-shape="tiered">
+                <span class="pill-name">Royal Tiered Staging</span>
+                <span class="pill-surcharge">+₹220</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4. Frosting Style & Colors -->
+          <div class="form-group-block">
+            <label class="field-label">4. Frosting Style & Tone</label>
+            <div class="pill-options-grid" style="margin-bottom: 0.85rem;">
+              <div class="pill-option active" data-frosting="whipped-cream">
+                <span class="pill-name">Velvety Whipped Cream</span>
+                <span class="pill-surcharge">Included</span>
+              </div>
+              <div class="pill-option" data-frosting="buttercream">
+                <span class="pill-name">Italian Buttercream</span>
+                <span class="pill-surcharge">+₹120</span>
+              </div>
+              <div class="pill-option" data-frosting="chocolate-ganache">
+                <span class="pill-name">Glossy Dark Ganache</span>
+                <span class="pill-surcharge">+₹160</span>
+              </div>
+              <div class="pill-option" data-frosting="cream-cheese">
+                <span class="pill-name">Whipped Cream Cheese</span>
+                <span class="pill-surcharge">+₹180</span>
+              </div>
+              <div class="pill-option" data-frosting="fondant-silk">
+                <span class="pill-name">Fondant Silk Sheen</span>
+                <span class="pill-surcharge">+₹250</span>
+              </div>
+            </div>
+
+            <!-- Color Palette Swatches -->
+            <label class="field-label" style="font-size:0.85rem; margin-top:0.75rem;">Select Icing Color Palette</label>
+            <div class="swatch-picker">
+              <div class="swatch-circle active" data-color-id="ivory" style="background-color: #FFF9E6;" title="Ivory Pearl"></div>
+              <div class="swatch-circle" data-color-id="velvet-red" style="background-color: #9B111E;" title="Velvet Crimson"></div>
+              <div class="swatch-circle" data-color-id="cocoa-dark" style="background-color: #3E2723;" title="Dark Cocoa"></div>
+              <div class="swatch-circle" data-color-id="pastel-pink" style="background-color: #F8BBD0;" title="Pastel Rose"></div>
+              <div class="swatch-circle" data-color-id="sage-green" style="background-color: #A3C9A8;" title="Pistachio Sage"></div>
+              <div class="swatch-circle" data-color-id="festive-gold" style="background-color: #F4D03F;" title="Festive Gold"></div>
+              <div class="swatch-circle" data-color-id="midnight-navy" style="background-color: #1E2A38;" title="Midnight Navy"></div>
+            </div>
+          </div>
+
+          <!-- 5. Piped Inscription & Dietary -->
+          <div class="form-group-block">
+            <label class="field-label" for="cakeMessageInput">5. Piped Custom Message on Cake</label>
+            <div class="field-helper">Piped by master pastry chefs using delicate cursive royal icing (complimentary).</div>
+            <input type="text" id="cakeMessageInput" class="text-input-field" value="Happy Birthday Rahul" placeholder="e.g. Happy Birthday Rahul, Merry Christmas, Joyeux Noel" maxlength="40">
+
+            <div style="margin-top: 1.25rem;">
+              <label class="field-label">Dietary Preference</label>
+              <div class="dietary-group">
+                <button type="button" class="dietary-btn active" data-dietary="eggless">🌱 100% Eggless</button>
+                <button type="button" class="dietary-btn" data-dietary="regular">🥚 Classic (With Eggs)</button>
+                <button type="button" class="dietary-btn" data-dietary="gluten-free">🌾 Gluten-Free Flour</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. Stretch Feature: Edible Photo Cake Uploader -->
+          <div class="form-group-block">
+            <label class="field-label">6. Edible Photo Icing Print (Optional Add-on)</label>
+            <div class="field-helper">Upload your high-res memory. Printed on pure starch sugar sheet with edible food colors (+₹200).</div>
+            <div class="photo-uploader-box" id="photoUploaderBox">
+              <span class="upload-icon">📷</span>
+              <p style="font-size:0.85rem; font-weight:600;">Drag & drop your photo or click to browse</p>
+              <input type="file" id="photoCakeInput" class="file-input-hidden" accept="image/*">
+              <button type="button" class="btn-upload-trigger" onclick="document.getElementById('photoCakeInput').click()">Choose Image File</button>
+
+              <div id="photoPreviewWrap" class="photo-preview-wrap" style="display:none;">
+                <img id="photoPreviewThumb" class="photo-thumb" alt="Edible Photo Preview">
+                <div>
+                  <div style="font-size:0.82rem; font-weight:700;">Edible Sugar Sheet Ready</div>
+                  <button type="button" id="removePhotoBtn" class="photo-remove-btn">Remove Photo</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 7. Luxury Add-ons & Fondant Accents -->
+          <div class="form-group-block">
+            <label class="field-label">7. Luxury Add-ons & Handcrafted Finishes</label>
+            <div class="addons-grid">
+              <div class="addon-card" data-addon-id="macarons">
+                <span class="addon-icon">🍪</span>
+                <div class="addon-details">
+                  <span class="addon-name">French Macarons (4 pcs)</span>
+                  <span class="addon-price">+₹180</span>
+                </div>
+              </div>
+              <div class="addon-card" data-addon-id="gold-leaf">
+                <span class="addon-icon">✨</span>
+                <div class="addon-details">
+                  <span class="addon-name">24K Edible Gold Foil</span>
+                  <span class="addon-price">+₹250</span>
+                </div>
+              </div>
+              <div class="addon-card" data-addon-id="fresh-berries">
+                <span class="addon-icon">🫐</span>
+                <div class="addon-details">
+                  <span class="addon-name">Handpicked Berries</span>
+                  <span class="addon-price">+₹220</span>
+                </div>
+              </div>
+              <div class="addon-card" data-addon-id="edible-flowers">
+                <span class="addon-icon">🌸</span>
+                <div class="addon-details">
+                  <span class="addon-name">Pressed Botanicals</span>
+                  <span class="addon-price">+₹150</span>
+                </div>
+              </div>
+              <div class="addon-card" data-addon-id="chocolate-drip">
+                <span class="addon-icon">🍫</span>
+                <div class="addon-details">
+                  <span class="addon-name">Chocolate Drip Cascade</span>
+                  <span class="addon-price">+₹120</span>
+                </div>
+              </div>
+              <div class="addon-card" data-addon-id="cake-topper">
+                <span class="addon-icon">👑</span>
+                <div class="addon-details">
+                  <span class="addon-name">Acrylic Gold Topper</span>
+                  <span class="addon-price">+₹150</span>
+                </div>
+              </div>
+              <div class="addon-card" data-addon-id="sparkler">
+                <span class="addon-icon">🎇</span>
+                <div class="addon-details">
+                  <span class="addon-name">Champagne Sparkler</span>
+                  <span class="addon-price">+₹80</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </section>
+
+        <!-- Right Column: Interactive 3D/2D Visualizer & Dynamic Price Calculator -->
+        <aside class="visualizer-column">
+
+          <!-- 3D / 2D Layer Cake Visualizer Canvas -->
+          <div class="visualizer-card">
+            <div class="visualizer-header">
+              <span class="vis-title">Interactive Cake Preview</span>
+              <span class="vis-badge">Live Real-Time Staging</span>
+            </div>
+
+            <!-- Dynamic SVG Cake Stage -->
+            <div class="cake-stage">
+              <svg id="cakeVisualizerSvg" viewBox="0 0 400 360" xmlns="http://www.w3.org/2000/svg">
+                <!-- Injected via CakeVisualizer JS -->
+              </svg>
+            </div>
+
+            <div class="vis-controls-bar">
+              <button type="button" class="btn-vis-util" onclick="window.crumbApp.visualizer.render()">
+                <span>🔄 Re-center View</span>
+              </button>
+              <button type="button" class="btn-vis-util" onclick="window.crumbApp.showToast('Visualizer rendering complete with high-depth isometric projection', 'info')">
+                <span>📐 2.5D Isometric Mode</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Dynamic Price Calculator Card -->
+          <div class="price-calculator-card">
+            <div class="price-card-header">
+              <span class="price-lead-label">Live Price Estimate</span>
+              <span class="live-price-amount" id="livePriceDisplay">₹1,650</span>
+            </div>
+
+            <!-- Early Bird Discount Banner -->
+            <div class="earlybird-callout" id="earlyBirdBanner">
+              <span class="earlybird-icon">🎉</span>
+              <div>
+                <strong>Early-Bird Festival Savings Active!</strong>
+                <div style="font-size:0.75rem;">15% discount automatically applied for pre-ordering ≥ 7 days in advance.</div>
+              </div>
+            </div>
+
+            <!-- Itemized Price Breakdown List -->
+            <ul class="price-breakdown-list">
+              <li class="price-breakdown-row">
+                <span>Base Cake (Weight × Flavor Multiplier)</span>
+                <strong id="breakdownBaseCake">₹1,650</strong>
+              </li>
+              <li class="price-breakdown-row">
+                <span>Artisanal Frosting Style</span>
+                <span id="breakdownFrosting">Included</span>
+              </li>
+              <li class="price-breakdown-row">
+                <span>Luxury Add-ons & Finishes</span>
+                <span id="breakdownAddons">None</span>
+              </li>
+              <li class="price-breakdown-row discount-row" id="breakdownDiscountRow" style="display:none;">
+                <span id="breakdownDiscountLabel">Early Bird Promo</span>
+                <strong id="breakdownDiscountVal">-₹0</strong>
+              </li>
+              <li class="price-breakdown-row">
+                <span>Packaging & Gold Cake Board</span>
+                <span>₹50</span>
+              </li>
+              <li class="price-breakdown-row">
+                <span>GST (5% Confectionery)</span>
+                <span id="breakdownTax">+₹83</span>
+              </li>
+              <li class="price-breakdown-row total-row">
+                <span>Estimated Total</span>
+                <strong id="breakdownTotal" style="color:var(--color-caramel);">₹1,783</strong>
+              </li>
+            </ul>
+
+            <button type="button" class="btn-proceed-slot" id="btnProceedToSlot">
+              <span>Reserve Festival Delivery Slot</span>
+              <span>↓</span>
+            </button>
+          </div>
+
+        </aside>
+
+      </div>
+
+      <!-- ====================================================================
+           SECTION 2: FESTIVAL PRE-ORDER CALENDAR & CAPACITY BOOKING
+           ==================================================================== -->
+      <section class="booking-section-card" id="bookingCalendarSection">
+        <div class="section-headline">
+          <span class="step-number">2</span>
+          <div>
+            <h3>Festival Pre-Order Calendar & Capacity Slot</h3>
+            <p>Select your celebration date. Each date enforces a strict daily bakery threshold (max 25 cakes) to safeguard quality.</p>
+          </div>
+        </div>
+
+        <!-- Month Navigation & Festival Fast-Select Chips -->
+        <div class="calendar-header-bar">
+          <div class="calendar-month-selector">
+            <button type="button" class="btn-month-nav" id="prevMonthBtn" aria-label="Previous Month">‹</button>
+            <span class="current-month-label" id="currentMonthLabel">December 2026</span>
+            <button type="button" class="btn-month-nav" id="nextMonthBtn" aria-label="Next Month">›</button>
+          </div>
+
+          <div class="festival-pills-bar">
+            <button type="button" class="festival-fast-chip active" data-date="2026-12-24">🎄 Christmas Eve (Dec 24)</button>
+            <button type="button" class="festival-fast-chip" data-date="2026-12-25">🎅 Christmas Day (Dec 25)</button>
+            <button type="button" class="festival-fast-chip" data-date="2026-12-31">🥂 New Year's Eve (Dec 31)</button>
+            <button type="button" class="festival-fast-chip" data-date="2026-11-08">🪔 Diwali Gala (Nov 8)</button>
+          </div>
+        </div>
+
+        <!-- Interactive Month Grid -->
+        <div class="calendar-grid-wrapper">
+          <div class="calendar-weekdays">
+            <span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span>
+          </div>
+          <div class="calendar-days-grid" id="calendarDaysGrid">
+            <!-- Dynamically populated by FestivalCalendar JS -->
+          </div>
+        </div>
+
+        <!-- Real-Time Capacity Alert Banner -->
+        <div id="capacityAlertBanner" class="capacity-alert-banner alert-warning">
+          <!-- Populated by Calendar JS (e.g. Dec 24: 88% Booked - Only 3 slots left!) -->
+        </div>
+
+        <!-- Time Slot Selection -->
+        <label class="field-label">Select Delivery / Pickup Time Window</label>
+        <div class="time-slots-grid">
+          <div class="time-slot-btn active" data-slot="09:00 AM - 12:00 PM">
+            <span class="time-slot-name">Morning Slot</span>
+            <span class="time-slot-badge">09:00 AM - 12:00 PM</span>
+          </div>
+          <div class="time-slot-btn" data-slot="01:00 PM - 04:00 PM">
+            <span class="time-slot-name">Afternoon Slot</span>
+            <span class="time-slot-badge">01:00 PM - 04:00 PM</span>
+          </div>
+          <div class="time-slot-btn" data-slot="05:00 PM - 08:30 PM">
+            <span class="time-slot-name">Evening Gala Slot</span>
+            <span class="time-slot-badge">05:00 PM - 08:30 PM</span>
+          </div>
+        </div>
+
+        <!-- Customer Checkout Details -->
+        <div class="section-headline" style="margin-top:2rem;">
+          <span class="step-number">3</span>
+          <div>
+            <h3>Customer Delivery Information</h3>
+            <p>Your itemized digital confirmation and QR pickup voucher will be generated instantly.</p>
+          </div>
+        </div>
+
+        <div class="checkout-form-grid">
+          <div>
+            <label class="field-label" for="customerNameInput">Full Name *</label>
+            <input type="text" id="customerNameInput" class="text-input-field" placeholder="e.g. Rahul Sharma" value="Rahul Sharma">
+          </div>
+          <div>
+            <label class="field-label" for="customerPhoneInput">Contact Mobile Number *</label>
+            <input type="tel" id="customerPhoneInput" class="text-input-field" placeholder="e.g. +91 98765 43210" value="+91 98765 43210">
+          </div>
+          <div>
+            <label class="field-label" for="customerEmailInput">Email Address (for receipt)</label>
+            <input type="email" id="customerEmailInput" class="text-input-field" placeholder="e.g. rahul@example.com" value="rahul.sharma@example.com">
+          </div>
+          <div>
+            <label class="field-label" for="couponCodeInput">Promotional Festival Coupon</label>
+            <div class="coupon-row">
+              <input type="text" id="couponCodeInput" class="text-input-field" placeholder="Try FESTIVE10 or DIWALI20" style="text-transform:uppercase;">
+              <button type="button" id="applyCouponBtn" class="btn-apply-coupon">Apply</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pre-Order Confirm Button -->
+        <button type="button" id="submitOrderBtn" class="btn-submit-order">
+          <span>Confirm & Lock Advance Festival Pre-Order</span>
+          <span>→</span>
+        </button>
+
+      </section>
+
+    </main>
+
+    <!-- ====================================================================
+         VIEW 2: BAKER'S FESTIVAL DEMAND & CAPACITY OPERATIONS DASHBOARD
+         ==================================================================== -->
+    <main id="bakerDashboardView" class="portal-view">
+
+      <!-- Top Metric KPI Cards -->
+      <section class="dashboard-kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-icon-box kpi-blue">📦</div>
+          <div>
+            <div class="kpi-metric-val" id="kpiTotalOrders">15</div>
+            <div class="kpi-label">Active Festival Orders</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon-box kpi-amber">⚖️</div>
+          <div>
+            <div class="kpi-metric-val" id="kpiTotalWeight">31.0 kg</div>
+            <div class="kpi-label">Total Baking Tonnage</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon-box kpi-green">📈</div>
+          <div>
+            <div class="kpi-metric-val" id="kpiPeakUtilization">88%</div>
+            <div class="kpi-label">Dec 24 Peak Capacity</div>
+          </div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-icon-box kpi-rose">⚠️</div>
+          <div>
+            <div class="kpi-metric-val" id="kpiShortfallAlerts" style="color:#DC2626;">1 Raw Item</div>
+            <div class="kpi-label">Supply Shortfalls</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Date Filter Bar -->
+      <section class="dashboard-date-filter-bar">
+        <div class="filter-left-group">
+          <span style="font-size:0.85rem; font-weight:700;">Inspect Target Date:</span>
+          <button type="button" class="date-select-chip active" data-date="2026-12-24">🎄 Christmas Eve (Dec 24)</button>
+          <button type="button" class="date-select-chip" data-date="2026-12-25">🎅 Christmas Day (Dec 25)</button>
+          <button type="button" class="date-select-chip" data-date="2026-12-31">🥂 New Year's Eve (Dec 31)</button>
+          <button type="button" class="date-select-chip" data-date="2026-11-08">🪔 Diwali Gala (Nov 8)</button>
+        </div>
+        <div>
+          <input type="date" id="bakerCustomDateInput" class="input-custom-date" value="2026-12-24">
+        </div>
+      </section>
+
+      <!-- Capacity Threshold Manager -->
+      <section class="capacity-planner-card">
+        <div class="capacity-head-row">
+          <div>
+            <h3>Daily Bakery Production Capacity Planner</h3>
+            <p>Prevents overbooking on high-demand festival dates by capping orders to baker-set limits.</p>
+          </div>
+          <div class="capacity-threshold-controls">
+            <button type="button" id="btnDecreaseCapacity" class="btn-capacity-adjust" title="Decrease threshold">-1 Cake</button>
+            <button type="button" id="btnIncreaseCapacity" class="btn-capacity-adjust" title="Increase threshold">+1 Cake</button>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:0.75rem;">
+          <div class="capacity-metric-display">
+            <span class="cap-booked-num" id="dashBookedUnits">22</span>
+            <span class="cap-limit-num" id="dashMaxUnits">/ 25 Cakes</span>
+          </div>
+          <div id="dashCapacityStatusNote" style="font-size:0.85rem;"></div>
+        </div>
+
+        <div class="capacity-progress-bar" style="height:12px;">
+          <div id="dashCapacityProgress" class="capacity-progress-fill fill-fast" style="width: 88%;"></div>
+        </div>
+      </section>
+
+      <!-- Bill-of-Materials (BOM) Ingredient Requirement Forecaster -->
+      <section class="bom-section-card">
+        <div class="bom-header-bar">
+          <div>
+            <h3>Bill-of-Materials (BOM) Raw Ingredient Forecaster</h3>
+            <p>Linear BOM Matrix Explosion: <code>TotalIngredient = sum(CakeWeight * IngredientRatioPerKg)</code></p>
+          </div>
+          <div class="bom-actions-group">
+            <select id="bomCategoryFilter" class="select-status">
+              <option value="all">All Categories</option>
+              <option value="Dairy">Dairy</option>
+              <option value="Cocoa & Chocolate">Cocoa & Chocolate</option>
+              <option value="Dry Goods">Dry Goods (Flour/Sugar)</option>
+              <option value="Fruit & Compote">Fruit & Compote</option>
+              <option value="Packaging">Packaging</option>
+            </select>
+            <button type="button" id="btnGeneratePo" class="btn-generate-po">
+              <span>📋 Generate Supplier Purchase Orders</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Highlight Banner: Whipping Cream Demand (Core Demo) -->
+        <div class="bom-highlight-banner">
+          <div>
+            <div style="font-size:0.85rem; font-weight:700; text-transform:uppercase; color:var(--text-muted);">
+              Key Ingredient Forecast (Dec 24 Surge)
+            </div>
+            <div style="display:flex; align-items:center;">
+              <span class="cream-forecast-counter" id="dashCreamForecastNum">5.48 kg (5475g)</span>
+              <span class="cream-diff-indicator" id="dashCreamDiffBadge" style="display:none;">+750g Added!</span>
+            </div>
+            <div style="font-size:0.8rem; color:var(--text-secondary); margin-top:0.2rem;">
+              Pure Dairy Whipping Cream (36% Fat) required for booked Christmas Eve pre-orders.
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.8rem; color:var(--text-muted);">Estimated Wholesale Shortfall Value</div>
+            <div style="font-size:1.5rem; font-weight:800; color:var(--color-cocoa-dark);" id="bomTotalProcurementCost">₹0</div>
+          </div>
+        </div>
+
+        <!-- BOM Forecast Table -->
+        <div class="bom-table-container">
+          <table class="bom-table">
+            <thead>
+              <tr>
+                <th>Raw Ingredient & Preferred Supplier</th>
+                <th>Category</th>
+                <th>In-Stock Inventory</th>
+                <th>Forecast Required</th>
+                <th>Buffer / Shortfall</th>
+                <th>Status</th>
+                <th>Procurement Est.</th>
+              </tr>
+            </thead>
+            <tbody id="bomTableBody">
+              <!-- Dynamically populated by BakerDashboard JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Live Order Production Master Table / Kanban -->
+      <section class="orders-section-card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.25rem;">
+          <div>
+            <h3>Scheduled Production Orders</h3>
+            <p>Real-time order pipeline and kitchen preparation progression.</p>
+          </div>
+          <div>
+            <select id="dashboardOrderStatusFilter" class="select-status">
+              <option value="all">All Statuses</option>
+              <option value="preparing">1. Preparing</option>
+              <option value="baking">2. Baking</option>
+              <option value="frosted">3. Frosted</option>
+              <option value="ready">4. Ready for Pickup</option>
+              <option value="delivered">5. Delivered</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="orders-table-wrapper">
+          <table class="orders-table">
+            <thead>
+              <tr>
+                <th>Order Ref</th>
+                <th>Customer</th>
+                <th>Cake Specs</th>
+                <th>Icing Message</th>
+                <th>Slot</th>
+                <th>Total</th>
+                <th>Stage Progression</th>
+              </tr>
+            </thead>
+            <tbody id="dashOrdersTableBody">
+              <!-- Dynamically populated by BakerDashboard JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+    </main>
+
+  </div>
+
+  <!-- ====================================================================
+       MODAL 1: ITEMISED DIGITAL ORDER RECEIPT & QR PICKUP VOUCHER
+       ==================================================================== -->
+  <div class="modal-overlay" id="receiptModalOverlay" role="dialog" aria-modal="true">
+    <div class="receipt-modal-card">
+      <div class="receipt-header-banner">
+        <div class="receipt-check-circle">✓</div>
+        <h2 class="receipt-title">Pre-Order Confirmed!</h2>
+        <p style="font-size:0.85rem; color:var(--text-secondary);">Your celebration cake is scheduled with CrumbCraft Artisanal Bakery.</p>
+        <div class="receipt-order-id" id="receiptOrderId">#CC-261224-1042</div>
+      </div>
+
+      <!-- Customer & Slot Meta -->
+      <div class="receipt-meta-grid">
+        <div class="meta-item">
+          <strong>Customer Name</strong>
+          <span id="receiptCustomerName">Rahul Sharma</span>
+        </div>
+        <div class="meta-item">
+          <strong>Mobile Number</strong>
+          <span id="receiptCustomerPhone">+91 98765 43210</span>
+        </div>
+        <div class="meta-item" style="grid-column: 1 / -1;">
+          <strong>Reserved Delivery / Pickup Window</strong>
+          <span id="receiptSlot" style="font-weight:700; color:var(--color-caramel);">2026-12-24 (09:00 AM - 12:00 PM)</span>
+        </div>
+      </div>
+
+      <!-- Cake Specs -->
+      <div class="cake-specs-box">
+        <div class="specs-title">Itemized Cake Specifications</div>
+        <ul class="specs-list" id="receiptCakeSpecsList">
+          <!-- Populated by receipt.js -->
+        </ul>
+      </div>
+
+      <!-- QR Code & Status Tracker -->
+      <div class="receipt-verification-row">
+        <div>
+          <div class="qr-code-box" id="receiptQrContainer">
+            <!-- Dynamic SVG QR Code -->
+          </div>
+          <div class="qr-label">Scan at Pickup Counter</div>
+        </div>
+        <div class="status-tracker-wrap">
+          <span class="status-pill-badge">Stage: Scheduled & Confirmed</span>
+          <p style="font-size:0.78rem; color:var(--text-muted); margin-bottom:0.5rem;">
+            Ingredients reserved. Sponge baking commences 6 hours prior to pickup for maximum freshness.
+          </p>
+          <div class="status-steps">
+            <div class="status-step-dot completed" title="Order Placed"></div>
+            <div style="flex-grow:1; height:2px; background:#D1C5B6;"></div>
+            <div class="status-step-dot" title="Sponge Baked"></div>
+            <div style="flex-grow:1; height:2px; background:#D1C5B6;"></div>
+            <div class="status-step-dot" title="Frosted"></div>
+            <div style="flex-grow:1; height:2px; background:#D1C5B6;"></div>
+            <div class="status-step-dot" title="Ready"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Financials Breakdown -->
+      <ul class="price-breakdown-list" style="margin-bottom:1.5rem;">
+        <li class="price-breakdown-row">
+          <span>Custom Cake Subtotal</span>
+          <strong id="receiptSubtotal">₹1,650</strong>
+        </li>
+        <li class="price-breakdown-row discount-row" id="receiptDiscountRow" style="display:none;">
+          <span>Early Bird Festival Discount (15%)</span>
+          <strong id="receiptDiscountVal">-₹248</strong>
+        </li>
+        <li class="price-breakdown-row">
+          <span>Packaging & Decorative Board</span>
+          <span>₹50</span>
+        </li>
+        <li class="price-breakdown-row">
+          <span>GST (5%)</span>
+          <strong id="receiptTax">₹83</strong>
+        </li>
+        <li class="price-breakdown-row total-row">
+          <span>Total Amount Paid / Reserved</span>
+          <strong id="receiptTotal" style="color:var(--color-caramel); font-size:1.2rem;">₹1,783</strong>
+        </li>
+      </ul>
+
+      <!-- Actions -->
+      <div class="receipt-actions">
+        <button type="button" id="btnPrintReceipt" class="btn-receipt-print">
+          <span>🖨️ Print / Save PDF Invoice</span>
+        </button>
+        <button type="button" id="btnCloseReceiptModal" class="btn-receipt-close">
+          <span>Close Receipt</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ====================================================================
+       MODAL 2: AUTOMATED SUPPLIER PURCHASE ORDER (PO) GENERATOR
+       ==================================================================== -->
+  <div class="modal-overlay" id="poModalOverlay" role="dialog" aria-modal="true">
+    <div class="po-modal-card">
+      <div class="po-header">
+        <div>
+          <span style="font-size:0.75rem; font-weight:800; text-transform:uppercase; color:var(--text-muted);">Procurement Engine</span>
+          <h2 style="font-size:1.6rem; margin-top:0.2rem;">Automated Supplier Purchase Orders</h2>
+          <p style="font-size:0.85rem; color:var(--text-secondary);">Compiled from forecasted Bill-of-Materials shortfalls across booked orders.</p>
+        </div>
+        <button type="button" id="btnClosePoModal" class="btn-receipt-close" style="padding:0.35rem 0.75rem;">✕</button>
+      </div>
+
+      <div id="poContentContainer">
+        <!-- Injected by BakerDashboard JS -->
+      </div>
+
+      <div class="receipt-actions" style="margin-top:1.5rem;">
+        <button type="button" id="btnPrintPo" class="btn-receipt-print">
+          <span>🖨️ Export & Print Supplier POs</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Scripts -->
+  <script src="js/visualizer.js"></script>
+  <script src="js/customizer.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/receipt.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>

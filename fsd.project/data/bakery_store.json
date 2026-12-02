@@ -1,0 +1,1048 @@
+{
+  "bakeryInfo": {
+    "name": "CrumbCraft Artisanal Bakery",
+    "tagline": "Handcrafted Artisanal Bakes & Festival Demand Planning",
+    "phone": "+91 98765 43210",
+    "email": "orders@crumbcraft.com",
+    "address": "42 Confectioners Lane, Heritage Quarter, Bangalore - 560001",
+    "defaultDailyCapacity": 25,
+    "gstin": "29AAAAA0000A1Z5"
+  },
+  "flavors": [
+    {
+      "id": "black-forest",
+      "name": "Black Forest Signature",
+      "description": "Kirsch-infused chocolate sponge, Amarena cherry compote, Callebaut dark chocolate curls & Chantilly cream.",
+      "basePricePerKg": 600,
+      "multiplier": 1.1,
+      "badge": "Customer Favorite",
+      "tag": "All-Time Classic",
+      "isFestivalSpecial": false,
+      "color": "#3E2723",
+      "accentColor": "#C2185B",
+      "bom": {
+        "whipping_cream": 300,
+        "dark_chocolate": 200,
+        "cake_flour": 260,
+        "sugar": 220,
+        "butter": 120,
+        "cherries_compote": 150,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "belgian-truffle",
+      "name": "Belgian Dark Chocolate Truffle",
+      "description": "Intense 70% Callebaut ganache layered with moist cocoa sponge, dusted with Valrhona cocoa.",
+      "basePricePerKg": 650,
+      "multiplier": 1.25,
+      "badge": "Signature Luxury",
+      "tag": "Rich & Decadent",
+      "isFestivalSpecial": false,
+      "color": "#2A1810",
+      "accentColor": "#8D6E63",
+      "bom": {
+        "whipping_cream": 280,
+        "dark_chocolate": 350,
+        "cake_flour": 240,
+        "sugar": 200,
+        "butter": 140,
+        "cocoa_powder": 60,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "red-velvet",
+      "name": "Classic Red Velvet Cream Cheese",
+      "description": "Ruby cocoa sponge with Madagascar bourbon vanilla & silken Philadelphia cream cheese frosting.",
+      "basePricePerKg": 600,
+      "multiplier": 1.2,
+      "badge": "Romantic Hit",
+      "tag": "Signature Velvet",
+      "isFestivalSpecial": false,
+      "color": "#880E4F",
+      "accentColor": "#F8BBD0",
+      "bom": {
+        "whipping_cream": 180,
+        "cream_cheese": 320,
+        "cake_flour": 300,
+        "sugar": 240,
+        "butter": 150,
+        "cocoa_powder": 30,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "alphonso-mango",
+      "name": "Alphonso Mango & Passionfruit",
+      "description": "Ratnagiri Alphonso pulp, passionfruit curd, light chiffon sponge & whipped mascarpone.",
+      "basePricePerKg": 580,
+      "multiplier": 1.15,
+      "badge": "Tropical Bliss",
+      "tag": "Fruity & Light",
+      "isFestivalSpecial": false,
+      "color": "#FFA000",
+      "accentColor": "#FFE082",
+      "bom": {
+        "whipping_cream": 250,
+        "fruit_puree": 300,
+        "cake_flour": 260,
+        "sugar": 180,
+        "butter": 120,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "pistachio-rose",
+      "name": "Royal Pistachio & Rose",
+      "description": "Diwali Special: Ground Iranian pistachios, Damascus rosewater, cardamom mousse & gold leaf.",
+      "basePricePerKg": 700,
+      "multiplier": 1.35,
+      "badge": "Diwali Festival Special",
+      "tag": "Festive Grandeur",
+      "isFestivalSpecial": true,
+      "color": "#33691E",
+      "accentColor": "#F48FB1",
+      "bom": {
+        "whipping_cream": 260,
+        "pistachio_flour": 220,
+        "cake_flour": 250,
+        "sugar": 200,
+        "butter": 140,
+        "rose_essence": 30,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "spiced-plum",
+      "name": "Traditional Spiced Plum & Rum",
+      "description": "Christmas Special: 6-month barrel-soaked dry fruits, candied ginger, warm cloves & vanilla royal icing.",
+      "basePricePerKg": 680,
+      "multiplier": 1.3,
+      "badge": "Christmas Exclusive",
+      "tag": "Holiday Heritage",
+      "isFestivalSpecial": true,
+      "color": "#4A148C",
+      "accentColor": "#FFD54F",
+      "bom": {
+        "whipping_cream": 120,
+        "soaked_fruits": 320,
+        "cake_flour": 280,
+        "sugar": 220,
+        "butter": 180,
+        "spices_rum": 40,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "blueberry-cheesecake",
+      "name": "Wild Blueberry Cheesecake Swirl",
+      "description": "Slow-baked Philadelphia cream cheese swirl, Canadian wild blueberry compote & buttery biscuit base.",
+      "basePricePerKg": 720,
+      "multiplier": 1.35,
+      "badge": "Gourmet Dessert",
+      "tag": "Artisanal Cheese",
+      "isFestivalSpecial": false,
+      "color": "#1A237E",
+      "accentColor": "#C5CAE9",
+      "bom": {
+        "whipping_cream": 150,
+        "cream_cheese": 380,
+        "cake_flour": 180,
+        "sugar": 160,
+        "butter": 140,
+        "fruit_puree": 160,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "salted-caramel",
+      "name": "Salted Butterscotch Caramel Crunch",
+      "description": "Scratch-cooked fleur de sel caramel, roasted hazelnut feuilletine crunch & toffee sponge.",
+      "basePricePerKg": 580,
+      "multiplier": 1.1,
+      "badge": "Chef Recommends",
+      "tag": "Sweet & Salty",
+      "isFestivalSpecial": false,
+      "color": "#795548",
+      "accentColor": "#FFCC80",
+      "bom": {
+        "whipping_cream": 260,
+        "caramel_toffee": 250,
+        "cake_flour": 260,
+        "sugar": 200,
+        "butter": 160,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "bourbon-vanilla",
+      "name": "Tahitian Vanilla Bean Velvet",
+      "description": "Pure Tahitian cold-extracted vanilla caviar, tender almond chiffon & white chocolate mousse.",
+      "basePricePerKg": 550,
+      "multiplier": 1,
+      "badge": "Pure & Subtle",
+      "tag": "Artisanal Vanilla",
+      "isFestivalSpecial": false,
+      "color": "#F5F5DC",
+      "accentColor": "#FFF9C4",
+      "bom": {
+        "whipping_cream": 280,
+        "cake_flour": 280,
+        "sugar": 220,
+        "butter": 160,
+        "vanilla_extract": 25,
+        "packaging_box": 1
+      }
+    },
+    {
+      "id": "hazelnut-praline",
+      "name": "Piedmont Hazelnut Gianduja",
+      "description": "Slow-roasted Italian hazelnuts stone-ground into silky gianduja with crisp wafer praline.",
+      "basePricePerKg": 750,
+      "multiplier": 1.4,
+      "badge": "Ultra Gourmet",
+      "tag": "Nutty Luxury",
+      "isFestivalSpecial": false,
+      "color": "#4E342E",
+      "accentColor": "#D7CCC8",
+      "bom": {
+        "whipping_cream": 240,
+        "hazelnut_paste": 280,
+        "dark_chocolate": 150,
+        "cake_flour": 200,
+        "sugar": 180,
+        "butter": 130,
+        "packaging_box": 1
+      }
+    }
+  ],
+  "frostings": [
+    {
+      "id": "whipped-cream",
+      "name": "Velvety Whipped Cream",
+      "surcharge": 0,
+      "description": "Light, airy 100% dairy cream with subtle Madagascar vanilla"
+    },
+    {
+      "id": "buttercream",
+      "name": "Italian Meringue Buttercream",
+      "surcharge": 120,
+      "description": "Silky smooth, rich artisanal butter crumb coat"
+    },
+    {
+      "id": "chocolate-ganache",
+      "name": "Glossy Dark Ganache",
+      "surcharge": 160,
+      "description": "Belgian 54% dark chocolate silk glaze"
+    },
+    {
+      "id": "fondant-silk",
+      "name": "Fondant Silk Sheen",
+      "surcharge": 250,
+      "description": "Pristine rolled sugar dough ideal for intricate festival sculpts"
+    },
+    {
+      "id": "cream-cheese",
+      "name": "Tangy Cream Cheese Frosting",
+      "surcharge": 180,
+      "description": "Rich Philadelphia cream cheese whip"
+    }
+  ],
+  "shapes": [
+    {
+      "id": "round",
+      "name": "Artisanal Round",
+      "minWeight": 0.5,
+      "surcharge": 0
+    },
+    {
+      "id": "heart",
+      "name": "Heart Shape",
+      "minWeight": 0.5,
+      "surcharge": 100
+    },
+    {
+      "id": "square",
+      "name": "Modern Square",
+      "minWeight": 1,
+      "surcharge": 80
+    },
+    {
+      "id": "tiered",
+      "name": "Royal Tiered (2 or 3 Tiers)",
+      "minWeight": 2,
+      "surcharge": 220
+    }
+  ],
+  "weights": [
+    {
+      "weight": 0.5,
+      "label": "0.5 kg",
+      "servings": "3 - 4 serves",
+      "tiers": 1,
+      "capacityUnits": 1
+    },
+    {
+      "weight": 1,
+      "label": "1.0 kg",
+      "servings": "6 - 8 serves",
+      "tiers": 1,
+      "capacityUnits": 1
+    },
+    {
+      "weight": 1.5,
+      "label": "1.5 kg",
+      "servings": "10 - 12 serves",
+      "tiers": 1,
+      "capacityUnits": 1
+    },
+    {
+      "weight": 2,
+      "label": "2.0 kg",
+      "servings": "14 - 18 serves",
+      "tiers": 2,
+      "capacityUnits": 2
+    },
+    {
+      "weight": 2.5,
+      "label": "2.5 kg",
+      "servings": "18 - 22 serves",
+      "tiers": 2,
+      "capacityUnits": 2
+    },
+    {
+      "weight": 3,
+      "label": "3.0 kg",
+      "servings": "24 - 28 serves",
+      "tiers": 3,
+      "capacityUnits": 3
+    },
+    {
+      "weight": 5,
+      "label": "5.0 kg",
+      "servings": "40+ grand serves",
+      "tiers": 3,
+      "capacityUnits": 4
+    }
+  ],
+  "frostingColors": [
+    {
+      "id": "ivory",
+      "name": "Ivory Pearl",
+      "hex": "#FFF9E6",
+      "border": "#E0D7C6"
+    },
+    {
+      "id": "velvet-red",
+      "name": "Velvet Crimson",
+      "hex": "#9B111E",
+      "border": "#680A13"
+    },
+    {
+      "id": "cocoa-dark",
+      "name": "Dark Cocoa",
+      "hex": "#3E2723",
+      "border": "#271714"
+    },
+    {
+      "id": "pastel-pink",
+      "name": "Pastel Rose",
+      "hex": "#F8BBD0",
+      "border": "#D88DA5"
+    },
+    {
+      "id": "sage-green",
+      "name": "Pistachio Sage",
+      "hex": "#A3C9A8",
+      "border": "#7F9F83"
+    },
+    {
+      "id": "festive-gold",
+      "name": "Festive Gold",
+      "hex": "#F4D03F",
+      "border": "#C49F18"
+    },
+    {
+      "id": "midnight-navy",
+      "name": "Midnight Navy",
+      "hex": "#1E2A38",
+      "border": "#131C26"
+    }
+  ],
+  "luxuryAddons": [
+    {
+      "id": "macarons",
+      "name": "French Macarons Box (4 pcs)",
+      "price": 180,
+      "icon": "🍪"
+    },
+    {
+      "id": "gold-leaf",
+      "name": "24K Edible Gold Leaf Foil",
+      "price": 250,
+      "icon": "✨"
+    },
+    {
+      "id": "fresh-berries",
+      "name": "Fresh Raspberries & Blueberries",
+      "price": 220,
+      "icon": "🫐"
+    },
+    {
+      "id": "edible-flowers",
+      "name": "Edible Pressed Botanicals",
+      "price": 150,
+      "icon": "🌸"
+    },
+    {
+      "id": "chocolate-drip",
+      "name": "Artisanal Chocolate Drip Cascade",
+      "price": 120,
+      "icon": "🍫"
+    },
+    {
+      "id": "cake-topper",
+      "name": "Festive Acrylic Cake Topper",
+      "price": 150,
+      "icon": "👑"
+    },
+    {
+      "id": "sparkler",
+      "name": "Champagne Sparkler Candles",
+      "price": 80,
+      "icon": "🎇"
+    }
+  ],
+  "rawIngredients": [
+    {
+      "id": "whipping_cream",
+      "name": "Dairy Whipping Cream (36% Fat)",
+      "unit": "g",
+      "category": "Dairy",
+      "inStock": 8000,
+      "reorderLevel": 5000,
+      "supplier": "Amul Dairy Gold Wholesale",
+      "unitCost": 0.45
+    },
+    {
+      "id": "dark_chocolate",
+      "name": "Callebaut 70% Dark Couverture",
+      "unit": "g",
+      "category": "Cocoa & Chocolate",
+      "inStock": 5500,
+      "reorderLevel": 4000,
+      "supplier": "Puratos Callebaut Distr.",
+      "unitCost": 0.85
+    },
+    {
+      "id": "cake_flour",
+      "name": "Fine Milling Cake Flour",
+      "unit": "g",
+      "category": "Dry Goods",
+      "inStock": 15000,
+      "reorderLevel": 8000,
+      "supplier": "Golden Harvest Mills",
+      "unitCost": 0.12
+    },
+    {
+      "id": "sugar",
+      "name": "Superfine Confectionery Sugar",
+      "unit": "g",
+      "category": "Dry Goods",
+      "inStock": 12000,
+      "reorderLevel": 6000,
+      "supplier": "Golden Harvest Mills",
+      "unitCost": 0.08
+    },
+    {
+      "id": "butter",
+      "name": "Unsalted European Cultured Butter",
+      "unit": "g",
+      "category": "Dairy",
+      "inStock": 6000,
+      "reorderLevel": 4000,
+      "supplier": "Amul Dairy Gold Wholesale",
+      "unitCost": 0.55
+    },
+    {
+      "id": "cream_cheese",
+      "name": "Philadelphia Cream Cheese Blocks",
+      "unit": "g",
+      "category": "Dairy",
+      "inStock": 3500,
+      "reorderLevel": 3000,
+      "supplier": "D'Lecta & Kraft Foods",
+      "unitCost": 0.9
+    },
+    {
+      "id": "cherries_compote",
+      "name": "Italian Amarena Cherries in Syrup",
+      "unit": "g",
+      "category": "Fruit & Compote",
+      "inStock": 4000,
+      "reorderLevel": 2500,
+      "supplier": "Fabbri Confectionery Importers",
+      "unitCost": 0.7
+    },
+    {
+      "id": "fruit_puree",
+      "name": "Natural Alphonso / Passionfruit Puree",
+      "unit": "g",
+      "category": "Fruit & Compote",
+      "inStock": 4500,
+      "reorderLevel": 3000,
+      "supplier": "Boiron Fruit Purees",
+      "unitCost": 0.65
+    },
+    {
+      "id": "cocoa_powder",
+      "name": "Valrhona Dutch Processed Cocoa",
+      "unit": "g",
+      "category": "Cocoa & Chocolate",
+      "inStock": 3000,
+      "reorderLevel": 2000,
+      "supplier": "Puratos Callebaut Distr.",
+      "unitCost": 0.95
+    },
+    {
+      "id": "pistachio_flour",
+      "name": "Iranian Fine Ground Pistachios",
+      "unit": "g",
+      "category": "Nuts & Specialty",
+      "inStock": 2500,
+      "reorderLevel": 2000,
+      "supplier": "Royal Dry Fruits Bangalore",
+      "unitCost": 1.4
+    },
+    {
+      "id": "soaked_fruits",
+      "name": "Barrel-Aged Rum & Spiced Fruits",
+      "unit": "g",
+      "category": "Specialty Holiday",
+      "inStock": 5000,
+      "reorderLevel": 3000,
+      "supplier": "CrumbCraft In-House Reserve",
+      "unitCost": 0.8
+    },
+    {
+      "id": "hazelnut_paste",
+      "name": "Piedmont Roasted Hazelnut Paste",
+      "unit": "g",
+      "category": "Nuts & Specialty",
+      "inStock": 2000,
+      "reorderLevel": 1500,
+      "supplier": "Agrimontana Italy",
+      "unitCost": 1.6
+    },
+    {
+      "id": "packaging_box",
+      "name": "Luxury Gold-Embossed Cake Box & Board",
+      "unit": "pcs",
+      "category": "Packaging",
+      "inStock": 30,
+      "reorderLevel": 25,
+      "supplier": "Kavita Packaging & Box Co.",
+      "unitCost": 45
+    }
+  ],
+  "festivalDates": [
+    {
+      "date": "2026-11-08",
+      "name": "Diwali Festival of Lights",
+      "tag": "Diwali Special",
+      "earlyBirdCutoff": "2026-11-01"
+    },
+    {
+      "date": "2026-12-24",
+      "name": "Christmas Eve Gala",
+      "tag": "Peak Holiday",
+      "earlyBirdCutoff": "2026-12-17"
+    },
+    {
+      "date": "2026-12-25",
+      "name": "Christmas Day Celebration",
+      "tag": "Holiday Rush",
+      "earlyBirdCutoff": "2026-12-18"
+    },
+    {
+      "date": "2026-12-31",
+      "name": "New Year's Eve Bash",
+      "tag": "Countdown Special",
+      "earlyBirdCutoff": "2026-12-24"
+    },
+    {
+      "date": "2027-01-01",
+      "name": "New Year's Day",
+      "tag": "Fresh Beginnings",
+      "earlyBirdCutoff": "2026-12-25"
+    },
+    {
+      "date": "2027-02-14",
+      "name": "Valentine's Day",
+      "tag": "Love & Romance",
+      "earlyBirdCutoff": "2027-02-07"
+    }
+  ],
+  "dailyCapacityOverrides": {
+    "2026-12-24": 25,
+    "2026-12-25": 25,
+    "2026-12-31": 30,
+    "2026-11-08": 25
+  },
+  "preOrders": [
+    {
+      "id": "CC-2026-1224-001",
+      "customerName": "Ananya Sharma",
+      "customerPhone": "+91 98450 11223",
+      "customerEmail": "ananya.s@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "09:00 AM - 12:00 PM",
+      "flavorId": "belgian-truffle",
+      "flavorName": "Belgian Dark Chocolate Truffle",
+      "weight": 2,
+      "shape": "round",
+      "frosting": "chocolate-ganache",
+      "frostingColor": "cocoa-dark",
+      "message": "Merry Christmas Family!",
+      "dietary": "eggless",
+      "addons": [
+        "gold-leaf",
+        "macarons"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 1950,
+      "discount": 292,
+      "tax": 83,
+      "packagingFee": 50,
+      "totalAmount": 1791,
+      "orderStatus": "baking",
+      "orderDate": "2026-12-10T10:30:00Z"
+    },
+    {
+      "id": "CC-2026-1224-002",
+      "customerName": "Rohan Deshmukh",
+      "customerPhone": "+91 97312 44556",
+      "customerEmail": "rohan.d@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "01:00 PM - 04:00 PM",
+      "flavorId": "spiced-plum",
+      "flavorName": "Traditional Spiced Plum & Rum",
+      "weight": 1.5,
+      "shape": "round",
+      "frosting": "whipped-cream",
+      "frostingColor": "ivory",
+      "message": "Happy Holidays!",
+      "dietary": "regular",
+      "addons": [
+        "sparkler"
+      ],
+      "photoCake": false,
+      "capacityUnits": 1,
+      "subtotal": 1406,
+      "discount": 210,
+      "tax": 60,
+      "packagingFee": 50,
+      "totalAmount": 1306,
+      "orderStatus": "baking",
+      "orderDate": "2026-12-12T14:15:00Z"
+    },
+    {
+      "id": "CC-2026-1224-003",
+      "customerName": "Priya Nair",
+      "customerPhone": "+91 99001 88772",
+      "customerEmail": "priya.nair@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "05:00 PM - 08:30 PM",
+      "flavorId": "red-velvet",
+      "flavorName": "Classic Red Velvet Cream Cheese",
+      "weight": 2,
+      "shape": "heart",
+      "frosting": "cream-cheese",
+      "frostingColor": "velvet-red",
+      "message": "Love & Peace Always",
+      "dietary": "eggless",
+      "addons": [
+        "fresh-berries"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 2140,
+      "discount": 321,
+      "tax": 91,
+      "packagingFee": 50,
+      "totalAmount": 1960,
+      "orderStatus": "frosted",
+      "orderDate": "2026-12-14T09:00:00Z"
+    },
+    {
+      "id": "CC-2026-1224-004",
+      "customerName": "Vikram Sethi",
+      "customerPhone": "+91 98112 33445",
+      "customerEmail": "vikram.s@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "09:00 AM - 12:00 PM",
+      "flavorId": "black-forest",
+      "flavorName": "Black Forest Signature",
+      "weight": 3,
+      "shape": "tiered",
+      "frosting": "whipped-cream",
+      "frostingColor": "ivory",
+      "message": "Sethi Family Christmas Eve",
+      "dietary": "eggless",
+      "addons": [
+        "chocolate-drip",
+        "cake-topper"
+      ],
+      "photoCake": false,
+      "capacityUnits": 3,
+      "subtotal": 2470,
+      "discount": 370,
+      "tax": 105,
+      "packagingFee": 50,
+      "totalAmount": 2255,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-11T16:20:00Z"
+    },
+    {
+      "id": "CC-2026-1224-005",
+      "customerName": "Deepika Iyer",
+      "customerPhone": "+91 94481 99881",
+      "customerEmail": "deepika.i@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "01:00 PM - 04:00 PM",
+      "flavorId": "bourbon-vanilla",
+      "flavorName": "Tahitian Vanilla Bean Velvet",
+      "weight": 1,
+      "shape": "round",
+      "frosting": "whipped-cream",
+      "frostingColor": "ivory",
+      "message": "Winter Cheer",
+      "dietary": "gluten-free",
+      "addons": [],
+      "photoCake": false,
+      "capacityUnits": 1,
+      "subtotal": 550,
+      "discount": 82,
+      "tax": 23,
+      "packagingFee": 50,
+      "totalAmount": 541,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-15T11:00:00Z"
+    },
+    {
+      "id": "CC-2026-1224-006",
+      "customerName": "Aditya Roy",
+      "customerPhone": "+91 97110 55442",
+      "customerEmail": "aditya.roy@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "05:00 PM - 08:30 PM",
+      "flavorId": "hazelnut-praline",
+      "flavorName": "Piedmont Hazelnut Gianduja",
+      "weight": 2,
+      "shape": "square",
+      "frosting": "chocolate-ganache",
+      "frostingColor": "cocoa-dark",
+      "message": "Season's Greetings",
+      "dietary": "regular",
+      "addons": [
+        "macarons",
+        "gold-leaf"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 2930,
+      "discount": 439,
+      "tax": 125,
+      "packagingFee": 50,
+      "totalAmount": 2666,
+      "orderStatus": "baking",
+      "orderDate": "2026-12-13T18:40:00Z"
+    },
+    {
+      "id": "CC-2026-1224-007",
+      "customerName": "Sneha Kulkarni",
+      "customerPhone": "+91 96200 33211",
+      "customerEmail": "sneha.k@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "09:00 AM - 12:00 PM",
+      "flavorId": "blueberry-cheesecake",
+      "flavorName": "Wild Blueberry Cheesecake Swirl",
+      "weight": 1.5,
+      "shape": "round",
+      "frosting": "cream-cheese",
+      "frostingColor": "ivory",
+      "message": "Joy to the World",
+      "dietary": "eggless",
+      "addons": [
+        "fresh-berries"
+      ],
+      "photoCake": false,
+      "capacityUnits": 1,
+      "subtotal": 1950,
+      "discount": 292,
+      "tax": 83,
+      "packagingFee": 50,
+      "totalAmount": 1791,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-14T12:00:00Z"
+    },
+    {
+      "id": "CC-2026-1224-008",
+      "customerName": "Karan Malhotra",
+      "customerPhone": "+91 98221 77665",
+      "customerEmail": "karan.m@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "01:00 PM - 04:00 PM",
+      "flavorId": "salted-caramel",
+      "flavorName": "Salted Butterscotch Caramel Crunch",
+      "weight": 2,
+      "shape": "round",
+      "frosting": "buttercream",
+      "frostingColor": "festive-gold",
+      "message": "Warmest Wishes",
+      "dietary": "eggless",
+      "addons": [
+        "chocolate-drip"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 1640,
+      "discount": 246,
+      "tax": 70,
+      "packagingFee": 50,
+      "totalAmount": 1514,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-15T08:30:00Z"
+    },
+    {
+      "id": "CC-2026-1224-009",
+      "customerName": "Meera Varma",
+      "customerPhone": "+91 99160 44332",
+      "customerEmail": "meera.v@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "05:00 PM - 08:30 PM",
+      "flavorId": "spiced-plum",
+      "flavorName": "Traditional Spiced Plum & Rum",
+      "weight": 2,
+      "shape": "round",
+      "frosting": "fondant-silk",
+      "frostingColor": "ivory",
+      "message": "Yuletide Blessings",
+      "dietary": "regular",
+      "addons": [
+        "edible-flowers",
+        "cake-topper"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 2470,
+      "discount": 370,
+      "tax": 105,
+      "packagingFee": 50,
+      "totalAmount": 2255,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-16T15:00:00Z"
+    },
+    {
+      "id": "CC-2026-1224-010",
+      "customerName": "Tarun Kapoor",
+      "customerPhone": "+91 98865 11990",
+      "customerEmail": "tarun.k@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "09:00 AM - 12:00 PM",
+      "flavorId": "alphonso-mango",
+      "flavorName": "Alphonso Mango & Passionfruit",
+      "weight": 1,
+      "shape": "round",
+      "frosting": "whipped-cream",
+      "frostingColor": "festive-gold",
+      "message": "Festive Cheer",
+      "dietary": "eggless",
+      "addons": [],
+      "photoCake": false,
+      "capacityUnits": 1,
+      "subtotal": 667,
+      "discount": 100,
+      "tax": 28,
+      "packagingFee": 50,
+      "totalAmount": 645,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-16T19:00:00Z"
+    },
+    {
+      "id": "CC-2026-1224-011",
+      "customerName": "Alisha Fernandez",
+      "customerPhone": "+91 97400 66554",
+      "customerEmail": "alisha.f@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "01:00 PM - 04:00 PM",
+      "flavorId": "belgian-truffle",
+      "flavorName": "Belgian Dark Chocolate Truffle",
+      "weight": 2.5,
+      "shape": "round",
+      "frosting": "chocolate-ganache",
+      "frostingColor": "cocoa-dark",
+      "message": "Merry Christmas from the Fernandezs",
+      "dietary": "eggless",
+      "addons": [
+        "macarons",
+        "sparkler"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 2670,
+      "discount": 400,
+      "tax": 113,
+      "packagingFee": 50,
+      "totalAmount": 2433,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-16T21:10:00Z"
+    },
+    {
+      "id": "CC-2026-1224-012",
+      "customerName": "Gautam Singhania",
+      "customerPhone": "+91 98440 22331",
+      "customerEmail": "gautam.s@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "05:00 PM - 08:30 PM",
+      "flavorId": "pistachio-rose",
+      "flavorName": "Royal Pistachio & Rose",
+      "weight": 3,
+      "shape": "tiered",
+      "frosting": "buttercream",
+      "frostingColor": "sage-green",
+      "message": "Celebration of Lights & Love",
+      "dietary": "eggless",
+      "addons": [
+        "gold-leaf",
+        "edible-flowers"
+      ],
+      "photoCake": false,
+      "capacityUnits": 3,
+      "subtotal": 3815,
+      "discount": 572,
+      "tax": 162,
+      "packagingFee": 50,
+      "totalAmount": 3455,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-17T08:15:00Z"
+    },
+    {
+      "id": "CC-2026-1225-001",
+      "customerName": "David D'Souza",
+      "customerPhone": "+91 98450 77889",
+      "customerEmail": "david.d@example.com",
+      "deliveryDate": "2026-12-25",
+      "timeSlot": "09:00 AM - 12:00 PM",
+      "flavorId": "spiced-plum",
+      "flavorName": "Traditional Spiced Plum & Rum",
+      "weight": 2.5,
+      "shape": "round",
+      "frosting": "whipped-cream",
+      "frostingColor": "ivory",
+      "message": "Christmas Day Feast",
+      "dietary": "regular",
+      "addons": [
+        "sparkler"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 2290,
+      "discount": 343,
+      "tax": 97,
+      "packagingFee": 50,
+      "totalAmount": 2094,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-12T10:00:00Z"
+    },
+    {
+      "id": "CC-2026-1225-002",
+      "customerName": "Kavita Rao",
+      "customerPhone": "+91 99801 22334",
+      "customerEmail": "kavita.rao@example.com",
+      "deliveryDate": "2026-12-25",
+      "timeSlot": "01:00 PM - 04:00 PM",
+      "flavorId": "red-velvet",
+      "flavorName": "Classic Red Velvet Cream Cheese",
+      "weight": 2,
+      "shape": "heart",
+      "frosting": "cream-cheese",
+      "frostingColor": "velvet-red",
+      "message": "Joyous Christmas",
+      "dietary": "eggless",
+      "addons": [
+        "fresh-berries",
+        "macarons"
+      ],
+      "photoCake": false,
+      "capacityUnits": 2,
+      "subtotal": 2320,
+      "discount": 348,
+      "tax": 99,
+      "packagingFee": 50,
+      "totalAmount": 2121,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-14T11:45:00Z"
+    },
+    {
+      "id": "CC-2026-1231-001",
+      "customerName": "Arjun Khanna",
+      "customerPhone": "+91 97411 99001",
+      "customerEmail": "arjun.k@example.com",
+      "deliveryDate": "2026-12-31",
+      "timeSlot": "05:00 PM - 08:30 PM",
+      "flavorId": "belgian-truffle",
+      "flavorName": "Belgian Dark Chocolate Truffle",
+      "weight": 3,
+      "shape": "tiered",
+      "frosting": "chocolate-ganache",
+      "frostingColor": "cocoa-dark",
+      "message": "Welcome 2027 In Style!",
+      "dietary": "eggless",
+      "addons": [
+        "gold-leaf",
+        "sparkler",
+        "cake-topper"
+      ],
+      "photoCake": false,
+      "capacityUnits": 3,
+      "subtotal": 3535,
+      "discount": 530,
+      "tax": 150,
+      "packagingFee": 50,
+      "totalAmount": 3205,
+      "orderStatus": "preparing",
+      "orderDate": "2026-12-15T15:20:00Z"
+    },
+    {
+      "id": "CC-261224-880",
+      "customerName": "Rahul Sharma",
+      "customerPhone": "+91 98765 43210",
+      "customerEmail": "rahul.sharma@example.com",
+      "deliveryDate": "2026-12-24",
+      "timeSlot": "09:00 AM - 12:00 PM",
+      "flavorId": "black-forest",
+      "flavorName": "Black Forest Signature",
+      "weight": 2.5,
+      "shape": "round",
+      "frosting": "whipped-cream",
+      "frostingColor": "ivory",
+      "message": "Happy Birthday Rahul",
+      "dietary": "eggless",
+      "addons": [],
+      "photoCake": false,
+      "photoDataUrl": null,
+      "capacityUnits": 2,
+      "subtotal": 1650,
+      "discount": 248,
+      "discountReason": "Early-Bird Festival Special (15% off)",
+      "tax": 70,
+      "packagingFee": 50,
+      "totalAmount": 1522,
+      "orderStatus": "preparing",
+      "orderDate": "2026-11-17T09:03:11.028Z"
+    }
+  ]
+}

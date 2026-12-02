@@ -1,0 +1,19 @@
+{
+  "name": "crumbcraft-bakery",
+  "version": "1.0.0",
+  "description": "CrumbCraft: Artisanal Bakery Pre-Order & Festival Demand Planning Web Application",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": [
+    "bakery",
+    "festival-demand",
+    "bom-explosion",
+    "cake-customizer",
+    "hackathon"
+  ],
+  "author": "CrumbCraft Team",
+  "license": "MIT"
+}
